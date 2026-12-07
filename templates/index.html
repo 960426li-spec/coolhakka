@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef"><meta name="description" content="每天幾分鐘，講出生活裡的客語。">
+  <title>hakka-go｜客語，日日行</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="hakka-go 首頁"><span class="brand-mark">客</span><span>hakka<span class="brand-go">go</span></span></a><button class="avatar" aria-label="使用者個人頁">林</button></header>
+    <main>
+      <section class="view active" id="learn-view" aria-labelledby="learn-title">
+        <div class="welcome-row"><div><p class="eyebrow">MONDAY, YOUR LITTLE HAKKA MOMENT</p><h1 id="learn-title">講客話，<span>日日行。</span></h1><p class="muted">每天一點點，慢慢講回熟悉的話。</p></div><div class="streak"><span>🔥</span><strong>3</strong><small>日連續</small></div></div>
+        <div class="dialect-row"><span class="label">今仔日學</span><div class="dialect-switch" role="group" aria-label="選擇腔調"><button class="dialect-btn selected" data-dialect="四縣腔">四縣腔</button><button class="dialect-btn" data-dialect="海陸腔">海陸腔</button></div></div>
+        <div class="section-heading"><div><p class="eyebrow">A LITTLE PRACTICE</p><h2>揀一個情境開始</h2></div><span class="count-pill">3–5 分鐘</span></div>
+        <div class="lesson-list" id="lesson-list"><div class="loading-card">正在準備今仔日个客話…</div></div>
+        <div class="quote-card"><span class="quote-mark">“</span><p>一句一句講，<br>就會愈來愈自然。</p><span class="quote-note">— 客語學習小筆記</span><span class="quote-leaf">✳</span></div>
+      </section>
+      <section class="view" id="practice-view" aria-labelledby="practice-title">
+        <div class="page-intro"><p class="eyebrow">SPEAK A LITTLE MORE</p><h1 id="practice-title">來講一擺</h1><p class="muted">同阿婆講電話，練習把關心說出口。</p></div>
+        <div class="scenario-card"><div class="scenario-icon">☎️</div><div><span class="tag">情境對練・阿婆个電話</span><h2>「阿婆，𠊎轉屋下咧！」</h2><p>你剛到家，打電話跟阿婆報平安。</p></div></div>
+        <div class="dialogue" id="dialogue"><div class="bubble other"><span class="speaker">阿婆</span><p>喂？係阿明無？你到屋下咧無？</p></div><div class="bubble coach"><span class="speaker">小提醒</span><p>試著用客語跟阿婆說你到家了，再問問她最近好無。</p></div></div>
+        <div class="coach-result hidden" id="coach-result"><p class="result-label">練習回饋</p><p id="coach-reply" class="reply-line"></p><p id="coach-advice" class="advice-line"></p><div class="conversion"><span>可以試著這樣講</span><p id="coach-conversion"></p></div><span class="mode-note" id="mode-note"></span></div>
+        <div class="speech-panel"><div class="speech-status" id="speech-status">按住下面个鈕講一句客話</div><button class="mic-button" id="mic-button" aria-label="按住說話"><span class="mic-ripple"></span><span class="mic-icon">🎙</span></button><p class="speech-hint" id="speech-hint">按住錄音・放開送出</p><div class="or-divider"><span>或是輸入一句話</span></div><form id="roleplay-form" class="text-entry"><input id="utterance-input" maxlength="280" placeholder="我到家了，最近好嗎？" autocomplete="off"><button type="submit" aria-label="送出">➜</button></form><p class="browser-note" id="browser-note">語音辨識視瀏覽器支援狀況；也可以直接打字練習。</p></div>
+      </section>
+      <section class="view" id="community-view" aria-labelledby="community-title">
+        <div class="page-intro"><p class="eyebrow">SMALL STEPS, TOGETHER</p><h1 id="community-title">同鄉打卡圈</h1><p class="muted">在台北，也有一群人陪你講客話。</p></div>
+        <article class="task-card"><div class="task-top"><span class="task-icon">🌙</span><span class="task-label">今仔日个現實小任務</span><span class="task-date" id="task-date"></span></div><p class="task-text" id="task-text">載入今日任務中…</p><button class="task-check" id="task-check"><span class="checkmark">✓</span><span>我完成了</span></button></article>
+        <div class="section-heading feed-heading"><div><p class="eyebrow">YOUR HAKKA NEIGHBORS</p><h2>大家个練習日常</h2></div><span class="online-dot">有人練習中</span></div>
+        <form id="post-form" class="composer"><div class="composer-head"><span class="mini-avatar">林</span><span>今天練客話，有麼个感想？</span></div><textarea id="post-input" maxlength="280" placeholder="寫一小段也好…"></textarea><div class="phrase-chips"><button type="button" class="phrase-chip" data-phrase="食飽吂">＋ 食飽吂</button><button type="button" class="phrase-chip" data-phrase="承蒙">＋ 承蒙</button><button type="button" class="phrase-chip" data-phrase="共下">＋ 共下</button></div><div class="composer-foot"><span id="char-count">0 / 280</span><button class="post-submit" type="submit">分享打卡 <span>↗</span></button></div></form>
+        <div class="feed" id="feed"><div class="loading-card">正在招呼鄉親…</div></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="主要導覽"><button class="nav-item active" data-view="learn"><span class="nav-icon">▤</span><span>學一擺</span></button><button class="nav-item" data-view="practice"><span class="nav-icon">◉</span><span>講一擺</span></button><button class="nav-item" data-view="community"><span class="nav-icon">♡</span><span>共下行</span></button></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body></html>
